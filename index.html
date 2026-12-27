@@ -3,279 +3,1322 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Five Tier List | Descarga Oficial</title>
+    <title>CICADA-3001 // Archivo Sellado</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter y Space Grotesk para un toque gamer/moderno -->
+    <!-- Google Fonts: JetBrains Mono & Cinzel -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=JetBrains+Mono:wght@300;400;600;700&display=swap" rel="stylesheet">
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Courier New', 'monospace'],
+                        serif: ['Cinzel', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        void: '#040504',
+                        obsidian: '#0a0d0b',
+                        phosphor: '#22c55e',
+                        ambercrypt: '#d4af37',
                     }
                 }
             }
         }
     </script>
+
     <style>
-        /* Animación de temblor (shake) para el momento meme */
-        @keyframes screen-shake {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            10% { transform: translate(-4px, -2px) rotate(-0.5deg); }
-            20% { transform: translate(4px, 2px) rotate(0.5deg); }
-            30% { transform: translate(-4px, 2px) rotate(0deg); }
-            40% { transform: translate(4px, -2px) rotate(0.5deg); }
-            50% { transform: translate(-3px, -1px) rotate(-0.5deg); }
-            60% { transform: translate(3px, 1px) rotate(0deg); }
-            70% { transform: translate(-2px, 1px) rotate(-0.2deg); }
-            80% { transform: translate(2px, -1px) rotate(0.2deg); }
-            90% { transform: translate(-1px, 0px) rotate(0deg); }
+        /* Fondo profundo y estilo base */
+        body {
+            background-color: #040504;
+            color: #d1d5db;
+            overflow-x: hidden;
+            transition: filter 0.4s ease;
         }
-        .shake-active {
-            animation: screen-shake 0.6s cubic-bezier(.36,.07,.19,.97) both;
+
+        /* Modo Espectral / Visión de Red */
+        body.spectral-mode {
+            filter: hue-rotate(110deg) contrast(1.15) brightness(1.08);
+        }
+
+        .scanlines {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.22) 50%,
+                rgba(0,0,0,0.22)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+
+        /* Pulso místico del emblema de la cigarra */
+        @keyframes cicada-pulse {
+            0%, 100% { filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.35)) drop-shadow(0 0 2px rgba(34, 197, 94, 0.25)); }
+            50% { filter: drop-shadow(0 0 22px rgba(212, 175, 55, 0.75)) drop-shadow(0 0 10px rgba(34, 197, 94, 0.5)); }
+        }
+        .cicada-glow {
+            animation: cicada-pulse 4s ease-in-out infinite;
+            transition: transform 0.15s ease-out;
+        }
+
+        /* Título principal estable: sin scramble en hover, solo brillo suave */
+        .cicada-title {
+            transition: text-shadow 0.35s ease, color 0.35s ease, letter-spacing 0.35s ease;
+            text-shadow: 0 0 12px rgba(212, 175, 55, 0.2);
+        }
+        .cicada-title:hover {
+            color: #f3d26d;
+            text-shadow: 0 0 22px rgba(212, 175, 55, 0.65), 0 0 8px rgba(34, 197, 94, 0.35);
+            letter-spacing: 0.21em;
+        }
+
+        /* Cursor parpadeante en terminal */
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+
+        /* Estilo de tarjetas arrastrables */
+        .draggable-card {
+            touch-action: none;
+            cursor: grab;
+            transition: box-shadow 0.2s ease, border-color 0.2s ease;
+            user-select: none;
+        }
+        .draggable-card.resetting {
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .draggable-card:active {
+            cursor: grabbing;
+            z-index: 40;
+            box-shadow: 0 0 28px rgba(212, 175, 55, 0.28);
+            border-color: rgba(212, 175, 55, 0.8);
+        }
+
+        /* Slider personalizado */
+        input[type="range"].cyber-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 4px;
+            background: #1f2922;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"].cyber-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #d4af37;
+            border: 2px solid #040504;
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.8);
+            cursor: pointer;
+        }
+        input[type="range"].cyber-slider::-moz-range-thumb {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #d4af37;
+            border: 2px solid #040504;
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.8);
+            cursor: pointer;
+        }
+
+        /* Scrollbar minimalista */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #040504; }
+        ::-webkit-scrollbar-thumb { background: #1f2922; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+
+        /* Filtros del Visor de Evidencia (Lightbox) */
+        .filter-invert {
+            filter: invert(1) contrast(1.15);
+        }
+        .filter-uv {
+            filter: contrast(1.65) brightness(0.95) saturate(2.2) hue-rotate(215deg);
+        }
+        .filter-invert.filter-uv {
+            filter: invert(1) contrast(1.75) saturate(2.3) hue-rotate(215deg);
+        }
+
+        /* Tarjeta de evidencia */
+        .evidence-card {
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .evidence-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 24px rgba(212, 175, 55, 0.16);
+        }
+
+        /* Botones de runas */
+        .rune-btn {
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+        }
+        .rune-btn:hover {
+            border-color: rgba(212, 175, 55, 0.85);
+            background-color: rgba(212, 175, 55, 0.12);
+            transform: translateY(-1px);
+        }
+        .rune-btn:active {
+            transform: scale(0.95);
         }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-200 antialiased selection:bg-violet-500 selection:text-white min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+<body class="font-mono min-h-screen relative flex flex-col justify-between">
 
-    <!-- Efectos de iluminación de fondo sutiles (estilo gamer moderno) -->
-    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-violet-600/20 rounded-full blur-[120px]"></div>
-        <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-cyan-500/10 rounded-full blur-[100px]"></div>
-    </div>
+    <!-- Canvas interactivo de constelaciones criptográficas, ondas de choque y lluvia hexadecimal -->
+    <canvas id="cryptoCanvas" class="fixed inset-0 w-full h-full -z-20"></canvas>
 
-    <!-- Contenido Principal -->
-    <main class="w-full max-w-3xl mx-auto px-5 py-12 sm:py-20 flex-grow flex flex-col items-center text-center">
+    <!-- Capa sutil de líneas de escaneo CRT -->
+    <div class="fixed inset-0 scanlines -z-10 opacity-40"></div>
 
-        <!-- Etiqueta superior -->
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-800 text-xs font-medium text-cyan-400 mb-6 shadow-sm">
-            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-            Versión para Windows (.exe)
+    <!-- Barra superior de protocolo y controles -->
+    <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-3 flex flex-wrap items-center justify-between gap-3 text-[11px] tracking-[0.18em] text-ambercrypt/80 uppercase">
+        <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-phosphor animate-pulse"></span>
+            <span>PROTOCOLO // CICADA-3001</span>
         </div>
 
-        <!-- 1. Título Principal -->
-        <h1 class="font-display text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-violet-200 to-cyan-300 mb-6 leading-tight">
-            Five Tier List
-        </h1>
+        <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Control de frecuencia / intensidad -->
+            <div class="flex items-center gap-2 bg-obsidian/80 border border-zinc-800 px-3 py-1.5 rounded-md">
+                <span class="text-[10px] text-zinc-400">FREC:</span>
+                <input id="freqSlider" type="range" min="1" max="10" value="4" class="cyber-slider w-20 sm:w-24" title="Ajustar frecuencia e intensidad de la red">
+                <span id="freqVal" class="text-[10px] text-phosphor w-4 text-right">4</span>
+            </div>
 
-        <!-- 2. Breve descripción o presentación del juego -->
-        <p class="text-base sm:text-lg text-slate-400 max-w-xl leading-relaxed mb-10">
-            Pon a prueba tu criterio, ordena, clasifica y debate en este juego indie creado con mucha dedicación. Sin rodeos ni promesas exageradas: simplemente descárgalo, ábrelo y pásalo bien.
-        </p>
+            <!-- Botón Modo Espectral -->
+            <button id="spectralBtn" type="button" class="hover:text-phosphor transition-colors border border-zinc-800 hover:border-phosphor/60 px-2.5 py-1.5 rounded-md bg-obsidian/80 cursor-pointer text-[10px] sm:text-[11px]">
+                [ MODO ESPECTRAL ]
+            </button>
 
-        <!-- 3 y 4. Aviso destacado, sincero y honesto -->
-        <section class="w-full bg-slate-900/80 backdrop-blur-md border border-slate-800/90 hover:border-violet-500/40 transition-colors duration-300 rounded-2xl p-6 sm:p-8 mb-10 text-left shadow-xl relative overflow-hidden">
-            <!-- Borde superior con degradado sutil -->
-            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 via-violet-500 to-cyan-400"></div>
-            
-            <div class="flex items-start gap-4">
-                <!-- Icono de nota/corazón/sinceridad -->
-                <div class="shrink-0 w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mt-0.5">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                    </svg>
+            <!-- Botón Transmisor de Audio / Señal -->
+            <button id="audioBtn" type="button" class="hover:text-ambercrypt transition-colors border border-zinc-800 hover:border-ambercrypt/60 px-2.5 py-1.5 rounded-md bg-obsidian/80 cursor-pointer text-[10px] sm:text-[11px]">
+                [ AUDIO: OFF ]
+            </button>
+
+            <!-- Botón Reiniciar Nodos Funcional -->
+            <button id="resetBoardBtn" type="button" class="hover:text-void hover:bg-ambercrypt transition-all border border-ambercrypt/60 text-ambercrypt px-3 py-1.5 rounded-md bg-obsidian/80 cursor-pointer text-[10px] sm:text-[11px] font-semibold">
+                [ REINICIAR NODOS ]
+            </button>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="relative w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 flex-grow flex flex-col items-center">
+
+        <!-- Emblema SVG geométrico de la Cigarra con efecto Parallax -->
+        <div id="cicadaWrapper" class="mb-5 select-none flex flex-col items-center">
+            <svg id="cicadaSvg" class="cicada-glow w-28 h-28 sm:w-36 sm:h-36 text-ambercrypt cursor-pointer" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" title="Haz clic para emitir pulso">
+                <circle cx="100" cy="100" r="88" stroke="currentColor" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="4 6"/>
+                <circle cx="100" cy="100" r="64" stroke="#22c55e" stroke-opacity="0.22" stroke-width="1"/>
+                <path d="M100 68 L34 38 L22 92 L78 134 Z" stroke="currentColor" stroke-width="1.5" fill="rgba(212,175,55,0.04)"/>
+                <path d="M100 68 L166 38 L178 92 L122 134 Z" stroke="currentColor" stroke-width="1.5" fill="rgba(212,175,55,0.04)"/>
+                <path d="M88 76 L34 38 M80 96 L22 92 M84 114 L48 112" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
+                <path d="M112 76 L166 38 M120 96 L178 92 M116 114 L152 112" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
+                <polygon points="100,48 114,68 100,88 86,68" stroke="#22c55e" stroke-width="1.5" fill="rgba(34,197,94,0.08)"/>
+                <path d="M86 68 L100 158 L114 68" stroke="currentColor" stroke-width="1.6" fill="rgba(10,13,11,0.9)"/>
+                <line x1="90" y1="98" x2="110" y2="98" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
+                <line x1="92" y1="114" x2="108" y2="114" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
+                <line x1="95" y1="130" x2="105" y2="130" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
+                <circle cx="88" cy="60" r="2.5" fill="#22c55e"/>
+                <circle cx="112" cy="60" r="2.5" fill="#22c55e"/>
+                <path d="M94 52 L82 30 M106 52 L118 30" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+        </div>
+
+        <!-- Título Principal: Sin scramble en hover para evitar bugs -->
+        <div class="text-center mb-8 max-w-2xl">
+            <h1 id="mainTitle" class="cicada-title font-serif text-4xl sm:text-5xl md:text-6xl font-bold tracking-[0.18em] text-ambercrypt mb-2 uppercase select-none">
+                CICADA-3001
+            </h1>
+            <p class="text-xs sm:text-sm tracking-[0.26em] text-phosphor/85 uppercase">
+                ARCHIVO SELLADO // NODO DE ENLACE
+            </p>
+            <p class="text-[11px] text-zinc-500 mt-2">
+                Haz clic en el fondo o en la cigarra para emitir un pulso de radar.
+            </p>
+        </div>
+
+        <!-- Tablero interactivo de nodos arrastrables con líneas SVG dinámicas -->
+        <section id="board" class="relative w-full min-h-[360px] mb-10 rounded-xl border border-zinc-900/90 bg-obsidian/45 backdrop-blur-[2px] p-4 sm:p-6 overflow-hidden">
+            <!-- Capa SVG para las conexiones dinámicas entre tarjetas -->
+            <svg id="connectionsSvg" class="absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+
+            <div class="relative z-10 text-[10px] tracking-[0.22em] text-zinc-500 uppercase mb-5 flex items-center justify-between pointer-events-none">
+                <span>// RED DE FRAGMENTOS: ARRASTRA LOS NODOS</span>
+                <span class="hidden sm:inline text-ambercrypt/60">[ CONEXIÓN ACTIVA ]</span>
+            </div>
+
+            <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5" id="cardsGrid">
+                <!-- Nodo 01 -->
+                <div class="draggable-card bg-obsidian/95 border border-zinc-800 hover:border-ambercrypt/60 rounded-lg p-4 shadow-lg relative" data-card="1">
+                    <div class="flex items-center justify-between text-[11px] text-ambercrypt/80 mb-2">
+                        <span class="tracking-widest font-semibold">NODO_01</span>
+                        <span class="text-zinc-600">ᚠ ᚢ ᚦ</span>
+                    </div>
+                    <h2 class="font-serif text-sm tracking-wider text-zinc-100 mb-2">
+                        LA SEÑAL
+                    </h2>
+                    <p class="text-xs text-zinc-400 leading-relaxed">
+                        No todos encuentran el umbral. El archivo permanece íntegro en el servidor remoto. Verifica la firma y accede solo si sabes lo que buscas.
+                    </p>
                 </div>
 
-                <div class="space-y-3">
-                    <h2 class="font-display text-lg sm:text-xl font-semibold text-white">
-                        Una nota rápida y sincera antes de descargar
-                    </h2>
-                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                        Quiero ser completamente honesto contigo y pedirte disculpas por dos cosas:
-                    </p>
-                    <ul class="space-y-2 text-sm sm:text-base text-slate-300 list-disc list-inside marker:text-violet-400">
-                        <li>
-                            <strong class="text-white font-medium">Perdón por usar IA para esta página web.</strong> La usé únicamente para poder armar este sitio rápido y presentarlo de forma decente.
-                        </li>
-                        <li>
-                            <strong class="text-white font-medium">Perdón por usar MediaFire</strong> como plataforma para subir la descarga del juego. Sé que no es la opción más moderna, pero es la que tengo a mano por ahora.
-                        </li>
-                    </ul>
-                    <div class="pt-3 border-t border-slate-800/80">
-                        <p class="text-sm sm:text-base text-emerald-300 font-medium flex items-start sm:items-center gap-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0 mt-0.5 sm:mt-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                            <span>Para todo lo demás del juego NO se utilizó IA. Todo fue hecho a mano y con esfuerzo real.</span>
-                        </p>
+                <!-- Nodo 02 -->
+                <div class="draggable-card bg-obsidian/95 border border-zinc-800 hover:border-phosphor/60 rounded-lg p-4 shadow-lg relative" data-card="2">
+                    <div class="flex items-center justify-between text-[11px] text-phosphor/80 mb-2">
+                        <span class="tracking-widest font-semibold">NODO_02</span>
+                        <span class="text-zinc-600">0x3001</span>
                     </div>
+                    <h2 class="font-serif text-sm tracking-wider text-zinc-100 mb-2">
+                        ORIGEN
+                    </h2>
+                    <p class="text-xs text-zinc-400 leading-relaxed">
+                        <span class="text-ambercrypt">Perdón por la franqueza:</span> se utilizó IA únicamente para crear esta página web. Todo lo demás del juego fue hecho a mano, sin IA.
+                    </p>
+                </div>
+
+                <!-- Nodo 03 -->
+                <div class="draggable-card bg-obsidian/95 border border-zinc-800 hover:border-ambercrypt/60 rounded-lg p-4 shadow-lg relative" data-card="3">
+                    <div class="flex items-center justify-between text-[11px] text-ambercrypt/80 mb-2">
+                        <span class="tracking-widest font-semibold">NODO_03</span>
+                        <span class="text-zinc-600">KEY // OK</span>
+                    </div>
+                    <h2 class="font-serif text-sm tracking-wider text-zinc-100 mb-2">
+                        LA LLAVE
+                    </h2>
+                    <p class="text-xs text-zinc-400 leading-relaxed">
+                        El contenedor está sellado con contraseña. Revela y copia la clave en la consola inferior antes de cruzar el enlace externo.
+                    </p>
+                </div>
+
+                <!-- Nodo 04 -->
+                <div class="draggable-card bg-obsidian/95 border border-zinc-800 hover:border-phosphor/60 rounded-lg p-4 shadow-lg relative" data-card="4">
+                    <div class="flex items-center justify-between text-[11px] text-phosphor/80 mb-2">
+                        <span class="tracking-widest font-semibold">NODO_04</span>
+                        <span class="text-zinc-600">CMD // CLI</span>
+                    </div>
+                    <h2 class="font-serif text-sm tracking-wider text-zinc-100 mb-2">
+                        TERMINAL
+                    </h2>
+                    <p class="text-xs text-zinc-400 leading-relaxed">
+                        Escribe <span class="text-phosphor">help</span>, <span class="text-phosphor">status</span>, <span class="text-phosphor">evidence</span>, <span class="text-phosphor">morse</span> o <span class="text-phosphor">cicada</span> en la consola para interactuar.
+                    </p>
                 </div>
             </div>
         </section>
 
-        <!-- 5. Botón de descarga llamativo y bien visible -->
-        <div class="flex flex-col items-center gap-4 w-full sm:w-auto">
-            <a 
-                href="https://www.mediafire.com/file/nfp5y0fvlyflhde/five+tier+lists.exe/file" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                class="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-cyan-500 text-white font-display font-bold text-lg shadow-lg shadow-violet-600/30 hover:shadow-cyan-500/30 transform hover:-translate-y-1 active:translate-y-0 transition-all duration-300 ease-out"
-            >
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 transition-transform duration-300 group-hover:translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
-                <span>Descargar Five Tier List</span>
-            </a>
+        <!-- Galería de Evidencia: ARCHIVOS DEL CASO -->
+        <section id="evidenceGallery" class="w-full mb-10">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
+                <div>
+                    <h2 class="font-serif text-xl sm:text-2xl tracking-[0.16em] text-ambercrypt uppercase">
+                        ARCHIVOS DEL CASO
+                    </h2>
+                    <p class="text-[11px] text-zinc-500 mt-0.5">
+                        Haz clic en cualquier evidencia para abrir el visor forense (Zoom, Invertir, Filtro UV y Verificación).
+                    </p>
+                </div>
+                <span id="verifiedCounter" class="text-[11px] tracking-[0.18em] text-phosphor border border-phosphor/40 bg-obsidian/80 px-3 py-1 rounded-md uppercase">
+                    VERIFICADOS: 0 / 4
+                </span>
+            </div>
 
-            <p class="text-xs text-slate-500 flex items-center gap-1.5">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-                Se abrirá en una nueva pestaña en MediaFire (`five tier lists.exe`)
-            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5" id="evidenceGrid">
+                <!-- Las tarjetas de evidencia se renderizan dinámicamente con fallback SVG seguro -->
+            </div>
+        </section>
 
-            <!-- Botón chiquito y discreto: "secreto" -->
-            <button
-                id="secretBtn"
-                type="button"
-                class="mt-3 text-[11px] tracking-widest uppercase text-slate-600 hover:text-violet-400 border border-slate-800/80 hover:border-violet-500/40 bg-slate-900/40 hover:bg-slate-900 px-3 py-1 rounded-full transition-all duration-200 cursor-pointer"
-            >
-                secreto
-            </button>
-        </div>
+        <!-- Mini-herramienta interactiva: Decodificador Rúnico / Gematria Primus -->
+        <section id="gematriaDecoder" class="w-full mb-10 bg-obsidian/90 border border-zinc-800 rounded-xl p-5 sm:p-6 shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                    <h2 class="font-serif text-lg sm:text-xl tracking-[0.16em] text-ambercrypt uppercase">
+                        DECODIFICADOR RÚNICO // GEMATRIA PRIMUS
+                    </h2>
+                    <p class="text-[11px] text-zinc-500 mt-0.5">
+                        Escribe texto o pulsa las runas para traducir entre letras latinas, runas anglosajonas y valores primos.
+                    </p>
+                </div>
+                <button id="clearGematriaBtn" type="button" class="text-[10px] tracking-widest uppercase border border-zinc-700 hover:border-ambercrypt/70 text-zinc-300 hover:text-ambercrypt px-3 py-1.5 rounded-md cursor-pointer transition-colors">
+                    [ LIMPIAR ]
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label for="gematriaTextInput" class="block text-[10px] tracking-[0.2em] text-zinc-500 uppercase mb-1.5">
+                        ENTRADA DE TEXTO (LATÍN)
+                    </label>
+                    <input
+                        id="gematriaTextInput"
+                        type="text"
+                        placeholder="Ej: CICADA 3001"
+                        class="w-full bg-void border border-zinc-800 focus:border-ambercrypt/70 rounded-lg px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none font-mono uppercase"
+                    >
+                </div>
+                <div>
+                    <span class="block text-[10px] tracking-[0.2em] text-zinc-500 uppercase mb-1.5">
+                        SALIDA RÚNICA
+                    </span>
+                    <div id="gematriaRuneOutput" class="min-h-[42px] bg-void border border-zinc-800 rounded-lg px-3.5 py-2 text-lg text-ambercrypt tracking-widest break-all flex items-center">
+                        —
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-void/80 border border-zinc-800/80 rounded-lg px-3.5 py-2.5 mb-4 text-xs">
+                <span class="text-zinc-500 uppercase tracking-wider text-[10px]">SUMA DE VALORES PRIMOS:</span>
+                <span id="gematriaPrimeSum" class="text-phosphor font-bold text-sm">0</span>
+            </div>
+
+            <div id="runeKeyboard" class="grid grid-cols-5 sm:grid-cols-7 md:grid-cols-10 gap-1.5">
+                <!-- Botones de runas generados por JS -->
+            </div>
+        </section>
+
+        <!-- Consola / Terminal interactiva con entrada de comandos -->
+        <section class="w-full max-w-3xl bg-obsidian/95 border border-zinc-800 rounded-xl overflow-hidden shadow-2xl shadow-black/80">
+            <!-- Barra de título de la terminal -->
+            <div class="bg-zinc-950/90 border-b border-zinc-800/90 px-4 py-2.5 flex items-center justify-between text-[11px] text-zinc-500">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-phosphor/80"></span>
+                    <span class="ml-2 text-zinc-400 tracking-wider">root@cicada-3001:~#</span>
+                </div>
+                <span class="text-ambercrypt/70 tracking-widest uppercase">Acceso Restringido</span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+                <!-- Registro dinámico de consola -->
+                <div id="consoleOutput" class="text-xs sm:text-sm text-phosphor/90 space-y-1 font-mono max-h-40 overflow-y-auto pr-2">
+                    <p>&gt; [SYS] Enlace inicializado con CICADA-3001.</p>
+                    <p>&gt; Estado: <span class="text-ambercrypt">BLOQUEADO</span> — Escribe <span class="text-zinc-200">help</span> para ver comandos.</p>
+                </div>
+
+                <!-- Input de comandos -->
+                <form id="terminalForm" class="flex items-center gap-2 border-t border-b border-zinc-800/80 py-2">
+                    <span class="text-ambercrypt text-xs sm:text-sm font-bold">$</span>
+                    <input
+                        id="terminalInput"
+                        type="text"
+                        autocomplete="off"
+                        spellcheck="false"
+                        placeholder="Escribe un comando (ej: help, status, reset, key, cicada, clear)..."
+                        class="w-full bg-transparent text-xs sm:text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none font-mono"
+                    >
+                    <button type="submit" class="text-[11px] text-phosphor hover:text-ambercrypt uppercase tracking-wider px-2 cursor-pointer">
+                        [EJECUTAR]
+                    </button>
+                </form>
+
+                <!-- Bloque de contraseña -->
+                <div class="bg-void border border-zinc-800/90 rounded-lg p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <span class="text-[10px] tracking-[0.2em] text-zinc-500 uppercase block">
+                            CONTRASEÑA DEL ENLACE
+                        </span>
+                        <code id="passwordDisplay" class="text-base sm:text-lg tracking-wider text-ambercrypt font-semibold select-all">
+                            ••••••••••••
+                        </code>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button
+                            id="revealBtn"
+                            type="button"
+                            class="px-3.5 py-2 rounded-md text-xs font-semibold tracking-wider uppercase border border-phosphor/50 text-phosphor hover:bg-phosphor/15 transition-all cursor-pointer"
+                        >
+                            REVELAR CLAVE
+                        </button>
+                        <button
+                            id="copyBtn"
+                            type="button"
+                            class="px-3.5 py-2 rounded-md text-xs font-semibold tracking-wider uppercase border border-ambercrypt/60 text-ambercrypt hover:bg-ambercrypt/15 transition-all cursor-pointer"
+                        >
+                            COPIAR CONTRASEÑA
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Botón principal de acceso / descarga -->
+                <div class="pt-1 flex flex-col items-center gap-2.5">
+                    <a
+                        href="https://ttlspaceusercontent.com/6T9YAPmRCn#p=vJttsGbtFUVD"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="group w-full inline-flex items-center justify-center gap-3 px-6 py-4 rounded-lg bg-gradient-to-r from-ambercrypt/90 to-yellow-600/90 hover:from-ambercrypt hover:to-phosphor text-void font-bold tracking-[0.18em] text-xs sm:text-sm uppercase shadow-lg shadow-ambercrypt/10 transition-all duration-300"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                        <span>ACCEDER AL ARCHIVO</span>
+                    </a>
+                    <p class="text-[11px] text-zinc-600 text-center">
+                        El enlace se abrirá en una nueva pestaña.
+                    </p>
+                </div>
+            </div>
+        </section>
 
     </main>
 
-    <!-- Modal Meme de los 667 MB -->
-    <div
-        id="memeModal"
-        class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="memeTitle"
-    >
-        <div
-            id="memeCard"
-            class="w-full max-w-md bg-slate-900 border border-violet-500/40 rounded-2xl p-6 shadow-2xl shadow-violet-900/40 text-center relative overflow-hidden"
-        >
-            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-500 via-amber-500 to-violet-500"></div>
+    <!-- Pie de página minimalista -->
+    <footer class="w-full max-w-6xl mx-auto px-5 py-6 text-center text-[11px] tracking-[0.18em] text-zinc-600 uppercase border-t border-zinc-900/70">
+        <p>CICADA-3001 // WEB ASISTIDA POR IA · JUEGO HECHO A MANO SIN IA</p>
+    </footer>
 
-            <div class="text-5xl mb-3 select-none" id="memeEmoji">💀</div>
-
-            <h3 id="memeTitle" class="font-display text-2xl font-bold text-white mb-2">
-                ALERTA: 667 MB DETECTADOS
-            </h3>
-
-            <p id="memeText" class="text-sm text-slate-300 leading-relaxed mb-5">
-                Iban a ser <span class="text-red-400 font-semibold">666 MB</span>, pero le agregamos <span class="text-emerald-400 font-semibold">1 MB extra de puro amor y código espagueti</span> para que no estuviera maldito.
-            </p>
-
-            <!-- Barra de progreso falsa intentando comprimir los 667 MB -->
-            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 mb-5 text-left">
-                <div class="flex justify-between text-xs text-slate-400 mb-1.5 font-mono">
-                    <span id="compressStatus">Comprimiendo 667 MB...</span>
-                    <span id="compressPercent">0%</span>
+    <!-- Modal Visor de Evidencia (Lightbox Forense) -->
+    <div id="evidenceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-sm p-3 sm:p-6">
+        <div class="w-full max-w-4xl bg-obsidian border border-ambercrypt/40 rounded-xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+            <!-- Cabecera del modal -->
+            <div class="flex items-center justify-between px-4 py-3 bg-zinc-950 border-b border-zinc-800">
+                <div>
+                    <span id="modalCode" class="text-[10px] tracking-[0.22em] text-phosphor uppercase block">EVIDENCIA_01</span>
+                    <h3 id="modalTitle" class="font-serif text-base sm:text-lg text-ambercrypt tracking-wider uppercase">Título</h3>
                 </div>
-                <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
-                    <div
-                        id="compressBar"
-                        class="h-full bg-gradient-to-r from-violet-500 to-cyan-400 w-0 transition-all duration-150 ease-out"
-                    ></div>
-                </div>
-                <p id="compressSubtext" class="text-[11px] text-slate-500 mt-2 font-mono">
-                    Estado: Tu disco duro está llorando en silencio...
-                </p>
+                <button id="closeModalBtn" type="button" class="text-zinc-400 hover:text-ambercrypt border border-zinc-800 hover:border-ambercrypt/50 px-2.5 py-1 rounded-md text-xs cursor-pointer transition-colors">
+                    [ CERRAR ]
+                </button>
             </div>
 
-            <button
-                id="closeMemeBtn"
-                type="button"
-                class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-violet-600 text-white font-display font-semibold text-sm transition-colors duration-200 cursor-pointer"
-            >
-                Perdón, ya cierro esto
-            </button>
+            <!-- Barra de herramientas forenses -->
+            <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-void/90 border-b border-zinc-800/80 text-[11px]">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="zoomOutBtn" type="button" class="px-2.5 py-1 rounded border border-zinc-700 hover:border-ambercrypt text-zinc-200 cursor-pointer">- ZOOM</button>
+                    <span id="zoomLabel" class="text-ambercrypt w-12 text-center">100%</span>
+                    <button id="zoomInBtn" type="button" class="px-2.5 py-1 rounded border border-zinc-700 hover:border-ambercrypt text-zinc-200 cursor-pointer">+ ZOOM</button>
+                    <button id="invertBtn" type="button" class="px-2.5 py-1 rounded border border-zinc-700 hover:border-phosphor text-zinc-200 cursor-pointer">INVERTIR</button>
+                    <button id="uvBtn" type="button" class="px-2.5 py-1 rounded border border-zinc-700 hover:border-purple-400 text-zinc-200 cursor-pointer">FILTRO UV</button>
+                </div>
+                <button id="verifyToggleBtn" type="button" class="px-3 py-1 rounded border border-phosphor/60 text-phosphor hover:bg-phosphor/15 font-semibold uppercase tracking-wider cursor-pointer transition-colors">
+                    MARCAR COMO VERIFICADO
+                </button>
+            </div>
+
+            <!-- Área de imagen -->
+            <div class="flex-grow overflow-auto bg-[#020302] flex items-center justify-center p-4 min-h-[260px]">
+                <div id="modalImageContainer" class="transition-transform duration-200 origin-center flex items-center justify-center">
+                    <!-- Imagen o SVG de alta resolución -->
+                </div>
+            </div>
+
+            <!-- Descripción y pista -->
+            <div class="px-4 py-3 bg-zinc-950/95 border-t border-zinc-800 text-xs text-zinc-400 leading-relaxed">
+                <p id="modalDesc"></p>
+            </div>
         </div>
     </div>
 
-    <!-- 6. Pie de página sencillo -->
-    <footer class="w-full border-t border-slate-900 py-6 px-5 text-center text-sm text-slate-500">
-        <p>&copy; 2026 Five Tier List. Hecho a mano con esfuerzo real (excepto esta web).</p>
-    </footer>
-
-    <!-- Lógica del botón meme -->
     <script>
         (function () {
-            const secretBtn = document.getElementById('secretBtn');
-            const memeModal = document.getElementById('memeModal');
-            const memeCard = document.getElementById('memeCard');
-            const closeMemeBtn = document.getElementById('closeMemeBtn');
-            const compressBar = document.getElementById('compressBar');
-            const compressPercent = document.getElementById('compressPercent');
-            const compressStatus = document.getElementById('compressStatus');
-            const compressSubtext = document.getElementById('compressSubtext');
-            const memeEmoji = document.getElementById('memeEmoji');
+            /* =========================================================
+               VARIABLES Y UTILIDADES GLOBALES
+            ========================================================= */
+            const consoleOutput = document.getElementById('consoleOutput');
+            const freqSlider = document.getElementById('freqSlider');
+            const freqVal = document.getElementById('freqVal');
+            const spectralBtn = document.getElementById('spectralBtn');
+            const resetBoardBtn = document.getElementById('resetBoardBtn');
+            const SECRET_PASS = 'vJttsGbtFUVD';
+            let intensity = parseInt(freqSlider.value, 10) || 4;
 
-            let intervalId = null;
+            function logConsole(text, colorClass = 'text-phosphor/90') {
+                const p = document.createElement('p');
+                p.className = colorClass;
+                p.innerHTML = `&gt; ${text}`;
+                consoleOutput.appendChild(p);
+                consoleOutput.scrollTop = consoleOutput.scrollHeight;
+            }
 
-            function startFakeCompression() {
-                let progress = 0;
-                compressBar.style.width = '0%';
-                compressPercent.textContent = '0%';
-                compressStatus.textContent = 'Comprimiendo 667 MB...';
-                compressSubtext.textContent = 'Estado: Tu disco duro está llorando en silencio...';
-                memeEmoji.textContent = '💀';
+            /* =========================================================
+               1. CANVAS INTERACTIVO: CONSTELACIÓN + LLUVIA + ONDAS
+            ========================================================= */
+            const canvas = document.getElementById('cryptoCanvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let mouse = { x: null, y: null, radius: 150 };
+            let shockwaves = [];
 
-                if (intervalId) clearInterval(intervalId);
+            const glyphs = '0123456789ABCDEFᚠᚢᚦᚨᚱᚲ';
+            let drops = [];
+            let particles = [];
 
-                intervalId = setInterval(() => {
-                    if (progress < 99) {
-                        progress += Math.floor(Math.random() * 14) + 5;
-                        if (progress > 99) progress = 99;
-                        compressBar.style.width = progress + '%';
-                        compressPercent.textContent = progress + '%';
+            function resizeCanvas() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
 
-                        if (progress > 40 && progress < 80) {
-                            compressStatus.textContent = 'Quitando archivos inútiles...';
-                            compressSubtext.textContent = 'Error: todo era necesario para que no explote.';
-                            memeEmoji.textContent = '🔥';
-                        } else if (progress >= 80 && progress < 99) {
-                            compressStatus.textContent = 'Casi listo (mentira)...';
-                            compressSubtext.textContent = 'Negociando con MediaFire...';
-                            memeEmoji.textContent = '😭';
-                        }
-                    } else {
-                        clearInterval(intervalId);
-                        compressPercent.textContent = '99%';
-                        compressStatus.textContent = '¡FALLO ÉPICO!';
-                        compressSubtext.textContent = 'Resultado final: 667 MB -> 668 MB. De nada.';
-                        memeEmoji.textContent = '🤡';
+                const cols = Math.floor(width / 28);
+                drops = Array.from({ length: cols }, () => Math.random() * height);
+
+                const count = Math.min(80, Math.floor((width * height) / 16000));
+                particles = Array.from({ length: count }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    vy: (Math.random() - 0.5) * 0.5,
+                    size: Math.random() * 1.8 + 0.8
+                }));
+            }
+
+            function triggerShockwave(x, y, maxRadius = 260, color = '212, 175, 55') {
+                shockwaves.push({ x, y, radius: 8, maxRadius, alpha: 0.9, color });
+                // Empujar suavemente las partículas cercanas
+                particles.forEach((p) => {
+                    const dx = p.x - x;
+                    const dy = p.y - y;
+                    const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+                    if (dist < maxRadius) {
+                        const force = (1 - dist / maxRadius) * 4.5;
+                        p.vx += (dx / dist) * force;
+                        p.vy += (dy / dist) * force;
                     }
-                }, 180);
+                });
             }
 
-            secretBtn.addEventListener('click', () => {
-                // Efecto de temblor en la pantalla
-                document.body.classList.remove('shake-active');
-                void document.body.offsetWidth; // Reiniciar animación
-                document.body.classList.add('shake-active');
-
-                // Mostrar modal
-                memeModal.classList.remove('hidden');
-                memeModal.classList.add('flex');
-
-                startFakeCompression();
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                updateConnections();
+            });
+            window.addEventListener('mousemove', (e) => {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+            });
+            window.addEventListener('mouseleave', () => {
+                mouse.x = null;
+                mouse.y = null;
             });
 
-            function closeModal() {
-                memeModal.classList.add('hidden');
-                memeModal.classList.remove('flex');
-                if (intervalId) clearInterval(intervalId);
+            // Pulso de radar al hacer clic en cualquier parte del fondo
+            document.addEventListener('click', (e) => {
+                if (e.target.closest('button, a, input, .draggable-card, form')) return;
+                triggerShockwave(e.clientX, e.clientY, 240, '34, 197, 94');
+            });
+
+            // Slider de frecuencia / intensidad
+            freqSlider.addEventListener('input', (e) => {
+                intensity = parseInt(e.target.value, 10);
+                freqVal.textContent = intensity;
+            });
+
+            // Botón Modo Espectral
+            spectralBtn.addEventListener('click', () => {
+                document.body.classList.toggle('spectral-mode');
+                const active = document.body.classList.contains('spectral-mode');
+                spectralBtn.textContent = active ? '[ ESPECTRAL: ON ]' : '[ MODO ESPECTRAL ]';
+                logConsole(
+                    active ? '[SYS] Visión espectral activada.' : '[SYS] Visión espectral desactivada.',
+                    active ? 'text-ambercrypt' : 'text-zinc-400'
+                );
+            });
+
+            function animateCanvas() {
+                const speedFactor = 0.5 + intensity * 0.25;
+                ctx.fillStyle = 'rgba(4, 5, 4, 0.24)';
+                ctx.fillRect(0, 0, width, height);
+
+                // Lluvia hexadecimal / rúnica
+                ctx.font = '12px JetBrains Mono, monospace';
+                ctx.fillStyle = `rgba(34, 197, 94, ${0.05 + intensity * 0.012})`;
+                for (let i = 0; i < drops.length; i++) {
+                    const char = glyphs[Math.floor(Math.random() * glyphs.length)];
+                    ctx.fillText(char, i * 28, drops[i]);
+                    drops[i] += 0.55 * speedFactor;
+                    if (drops[i] > height && Math.random() > 0.98) {
+                        drops[i] = 0;
+                    }
+                }
+
+                // Ondas de choque / radar
+                for (let i = shockwaves.length - 1; i >= 0; i--) {
+                    const sw = shockwaves[i];
+                    sw.radius += 5.5 + intensity * 0.5;
+                    sw.alpha -= 0.018;
+                    if (sw.alpha <= 0 || sw.radius >= sw.maxRadius) {
+                        shockwaves.splice(i, 1);
+                        continue;
+                    }
+                    ctx.beginPath();
+                    ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(${sw.color}, ${sw.alpha})`;
+                    ctx.lineWidth = 1.6;
+                    ctx.stroke();
+                }
+
+                // Partículas y conexiones
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    // Amortiguar velocidad para que no se disparen para siempre
+                    p.vx *= 0.985;
+                    p.vy *= 0.985;
+                    // Velocidad mínima orgánica
+                    if (Math.abs(p.vx) < 0.15) p.vx += (Math.random() - 0.5) * 0.08;
+                    if (Math.abs(p.vy) < 0.15) p.vy += (Math.random() - 0.5) * 0.08;
+
+                    p.x += p.vx * (0.7 + intensity * 0.1);
+                    p.y += p.vy * (0.7 + intensity * 0.1);
+
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(212, 175, 55, 0.6)';
+                    ctx.fill();
+
+                    if (mouse.x !== null) {
+                        const dxm = p.x - mouse.x;
+                        const dym = p.y - mouse.y;
+                        const distM = Math.sqrt(dxm * dxm + dym * dym);
+                        if (distM < mouse.radius) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(34, 197, 94, ${0.48 * (1 - distM / mouse.radius)})`;
+                            ctx.lineWidth = 0.9;
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(mouse.x, mouse.y);
+                            ctx.stroke();
+                        }
+                    }
+
+                    const linkDist = 95 + intensity * 6;
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dx = p.x - p2.x;
+                        const dy = p.y - p2.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < linkDist) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(212, 175, 55, ${0.15 * (1 - dist / linkDist)})`;
+                            ctx.lineWidth = 0.6;
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                requestAnimationFrame(animateCanvas);
             }
 
-            closeMemeBtn.addEventListener('click', closeModal);
+            resizeCanvas();
+            animateCanvas();
 
-            // Cerrar al hacer clic fuera de la tarjeta
-            memeModal.addEventListener('click', (e) => {
-                if (e.target === memeModal) closeModal();
+            /* =========================================================
+               2. PARALLAX Y PULSO EN EL EMBLEMA DE LA CIGARRA
+            ========================================================= */
+            const cicadaSvg = document.getElementById('cicadaSvg');
+            window.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth - 0.5) * 16;
+                const y = (e.clientY / window.innerHeight - 0.5) * 16;
+                cicadaSvg.style.transform = `translate(${x}px, ${y}px) rotate(${x * 0.2}deg)`;
             });
+
+            cicadaSvg.addEventListener('click', (e) => {
+                const rect = cicadaSvg.getBoundingClientRect();
+                triggerShockwave(rect.left + rect.width / 2, rect.top + rect.height / 2, 340, '212, 175, 55');
+                logConsole('[SIGNAL] Pulso geométrico emitido desde el emblema.', 'text-ambercrypt');
+            });
+
+            /* =========================================================
+               3. ANIMACIÓN INICIAL LIMPIA DEL TÍTULO (SIN HOVER BUG)
+            ========================================================= */
+            const mainTitle = document.getElementById('mainTitle');
+            const finalTitle = 'CICADA-3001';
+            const scrambleChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-ᚠᚢᚦ';
+            let titleStep = 0;
+            const titleTimer = setInterval(() => {
+                mainTitle.textContent = finalTitle
+                    .split('')
+                    .map((ch, idx) => (idx < titleStep ? ch : scrambleChars[Math.floor(Math.random() * scrambleChars.length)]))
+                    .join('');
+                titleStep += 0.5;
+                if (titleStep >= finalTitle.length) {
+                    clearInterval(titleTimer);
+                    mainTitle.textContent = finalTitle;
+                }
+            }, 35);
+
+            /* =========================================================
+               4. DRAG & DROP + LÍNEAS SVG DINÁMICAS ENTRE NODOS
+            ========================================================= */
+            const board = document.getElementById('board');
+            const connectionsSvg = document.getElementById('connectionsSvg');
+            const cards = Array.from(document.querySelectorAll('.draggable-card'));
+
+            function updateConnections() {
+                const boardRect = board.getBoundingClientRect();
+                let svgHtml = '';
+                const centers = cards.map((c) => {
+                    const r = c.getBoundingClientRect();
+                    return {
+                        x: r.left - boardRect.left + r.width / 2,
+                        y: r.top - boardRect.top + r.height / 2
+                    };
+                });
+
+                // Conectar nodos secuencialmente y cerrar un ciclo sutil
+                const pairs = [[0, 1], [1, 2], [2, 3], [0, 3]];
+                pairs.forEach(([a, b]) => {
+                    if (!centers[a] || !centers[b]) return;
+                    svgHtml += `<line x1="${centers[a].x}" y1="${centers[a].y}" x2="${centers[b].x}" y2="${centers[b].y}" stroke="rgba(212,175,55,0.28)" stroke-width="1.2" stroke-dasharray="5 5" />`;
+                });
+
+                connectionsSvg.innerHTML = svgHtml;
+            }
+
+            cards.forEach((card) => {
+                let isDragging = false;
+                let startX = 0, startY = 0;
+                let offsetX = 0, offsetY = 0;
+
+                const onStart = (clientX, clientY) => {
+                    isDragging = true;
+                    card.classList.remove('resetting');
+                    startX = clientX - offsetX;
+                    startY = clientY - offsetY;
+                };
+
+                const onMove = (clientX, clientY) => {
+                    if (!isDragging) return;
+                    offsetX = clientX - startX;
+                    offsetY = clientY - startY;
+                    card.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+                    updateConnections();
+                };
+
+                const onEnd = () => {
+                    isDragging = false;
+                };
+
+                card.addEventListener('mousedown', (e) => onStart(e.clientX, e.clientY));
+                window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+                window.addEventListener('mouseup', onEnd);
+
+                card.addEventListener('touchstart', (e) => {
+                    const t = e.touches[0];
+                    onStart(t.clientX, t.clientY);
+                }, { passive: true });
+                window.addEventListener('touchmove', (e) => {
+                    if (!isDragging) return;
+                    const t = e.touches[0];
+                    onMove(t.clientX, t.clientY);
+                }, { passive: true });
+                window.addEventListener('touchend', onEnd);
+
+                card._resetPos = () => {
+                    card.classList.add('resetting');
+                    offsetX = 0;
+                    offsetY = 0;
+                    card.style.transform = 'translate(0px, 0px)';
+                };
+            });
+
+            // Función real para REINICIAR NODOS
+            function resetAllNodes() {
+                cards.forEach((c) => c._resetPos && c._resetPos());
+                // Onda de choque desde el centro del tablero
+                const r = board.getBoundingClientRect();
+                triggerShockwave(r.left + r.width / 2, r.top + r.height / 2, 420, '212, 175, 55');
+                logConsole('[SYS] Nodos sincronizados y recalibrados.', 'text-ambercrypt');
+
+                // Actualizar las líneas SVG durante la transición de vuelta
+                let frames = 0;
+                const syncLoop = () => {
+                    updateConnections();
+                    frames++;
+                    if (frames < 42) requestAnimationFrame(syncLoop);
+                };
+                requestAnimationFrame(syncLoop);
+            }
+
+            resetBoardBtn.addEventListener('click', resetAllNodes);
+            setTimeout(updateConnections, 120);
+
+            /* =========================================================
+               5. CONSOLA INTERACTIVA: REVELAR, COPIAR Y COMANDOS
+            ========================================================= */
+            const passwordDisplay = document.getElementById('passwordDisplay');
+            const revealBtn = document.getElementById('revealBtn');
+            const copyBtn = document.getElementById('copyBtn');
+            const terminalForm = document.getElementById('terminalForm');
+            const terminalInput = document.getElementById('terminalInput');
+            let isRevealed = false;
+
+            function decodePassword() {
+                let step = 0;
+                const timer = setInterval(() => {
+                    passwordDisplay.textContent = SECRET_PASS
+                        .split('')
+                        .map((c, i) => (i < step ? c : scrambleChars[Math.floor(Math.random() * scrambleChars.length)]))
+                        .join('');
+                    step += 0.5;
+                    if (step >= SECRET_PASS.length) {
+                        clearInterval(timer);
+                        passwordDisplay.textContent = SECRET_PASS;
+                    }
+                }, 35);
+            }
+
+            function toggleKey(forceShow = false) {
+                if (!isRevealed || forceShow) {
+                    isRevealed = true;
+                    revealBtn.textContent = 'OCULTAR CLAVE';
+                    decodePassword();
+                    logConsole('[KEY] Descifrando clave... <span class="text-ambercrypt font-semibold">DESBLOQUEADA</span>.');
+                } else {
+                    isRevealed = false;
+                    revealBtn.textContent = 'REVELAR CLAVE';
+                    passwordDisplay.textContent = '••••••••••••';
+                    logConsole('[KEY] Clave ocultada por seguridad.', 'text-zinc-400');
+                }
+            }
+
+            revealBtn.addEventListener('click', () => toggleKey());
+
+            copyBtn.addEventListener('click', () => {
+                const temp = document.createElement('textarea');
+                temp.value = SECRET_PASS;
+                document.body.appendChild(temp);
+                temp.select();
+                try {
+                    document.execCommand('copy');
+                    const originalText = copyBtn.textContent;
+                    copyBtn.textContent = 'COPIADA';
+                    copyBtn.classList.add('bg-ambercrypt', 'text-void');
+                    logConsole('[SYS] Contraseña copiada al portapapeles.', 'text-ambercrypt');
+                    setTimeout(() => {
+                        copyBtn.textContent = originalText;
+                        copyBtn.classList.remove('bg-ambercrypt', 'text-void');
+                    }, 2000);
+                } catch (err) {
+                    logConsole('[ERR] No se pudo copiar automáticamente. Revela la clave y cópiala.', 'text-red-400');
+                } finally {
+                    document.body.removeChild(temp);
+                }
+            });
+
+            // Procesamiento de comandos en la terminal
+            terminalForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const cmd = terminalInput.value.trim().toLowerCase();
+                if (!cmd) return;
+                terminalInput.value = '';
+                logConsole(`<span class="text-zinc-500">$ ${cmd}</span>`, 'text-zinc-300');
+
+                switch (cmd) {
+                    case 'help':
+                        logConsole('Comandos: <span class="text-ambercrypt">status</span>, <span class="text-ambercrypt">reset</span>, <span class="text-ambercrypt">key</span>, <span class="text-ambercrypt">evidence</span>, <span class="text-ambercrypt">morse</span>, <span class="text-ambercrypt">cicada</span>, <span class="text-ambercrypt">spectral</span>, <span class="text-ambercrypt">clear</span>');
+                        break;
+                    case 'status':
+                        logConsole(`Nodos: 4 | Evidencias verificadas: ${verifiedIds.size}/4 | Frecuencia: ${intensity} | Clave: ${isRevealed ? 'VISIBLE' : 'OCULTA'}`);
+                        break;
+                    case 'evidence':
+                        document.getElementById('evidenceGallery').scrollIntoView({ behavior: 'smooth' });
+                        logConsole('[SYS] Desplazando a ARCHIVOS DEL CASO...', 'text-ambercrypt');
+                        break;
+                    case 'morse':
+                        playMorseCicada();
+                        break;
+                    case 'reset':
+                        resetAllNodes();
+                        break;
+                    case 'key':
+                        toggleKey(true);
+                        break;
+                    case 'cicada':
+                        triggerShockwave(window.innerWidth / 2, window.innerHeight / 2, 460, '212, 175, 55');
+                        logConsole('3001: La paciencia es una virtud. Busca la verdad.', 'text-ambercrypt');
+                        break;
+                    case 'spectral':
+                        spectralBtn.click();
+                        break;
+                    case 'clear':
+                        consoleOutput.innerHTML = '';
+                        logConsole('[SYS] Terminal limpiada.', 'text-zinc-500');
+                        break;
+                    default:
+                        logConsole(`Comando no reconocido: "${cmd}". Escribe <span class="text-ambercrypt">help</span>.`, 'text-red-400');
+                }
+            });
+
+            /* =========================================================
+               6. ARCHIVOS DEL CASO: EVIDENCIA + FALLBACKS SVG + LIGHTBOX
+            ========================================================= */
+            const fallbackSVGs = {
+                cicada: `<svg viewBox="0 0 400 260" class="w-full h-full bg-[#060706]" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="400" height="260" fill="#050605"/>
+                    <g stroke="#d4af37" stroke-opacity="0.16" fill="none">
+                        <circle cx="200" cy="130" r="105" stroke-dasharray="4 6"/>
+                        <circle cx="200" cy="130" r="78"/>
+                    </g>
+                    <g stroke="#e5e7eb" stroke-width="2" fill="none">
+                        <path d="M200 92 L95 48 L72 135 L168 188 Z" fill="rgba(255,255,255,0.06)"/>
+                        <path d="M200 92 L305 48 L328 135 L232 188 Z" fill="rgba(255,255,255,0.06)"/>
+                        <path d="M180 106 L95 48 M172 134 L72 135 M178 162 L118 160" stroke-opacity="0.6" stroke-width="1"/>
+                        <path d="M220 106 L305 48 M228 134 L328 135 M222 162 L282 160" stroke-opacity="0.6" stroke-width="1"/>
+                        <polygon points="200,64 220,92 200,118 180,92" fill="rgba(212,175,55,0.18)" stroke="#d4af37"/>
+                        <path d="M180 92 L200 218 L220 92" fill="rgba(10,12,10,0.95)"/>
+                        <line x1="186" y1="132" x2="214" y2="132" stroke-opacity="0.7"/>
+                        <line x1="189" y1="154" x2="211" y2="154" stroke-opacity="0.7"/>
+                        <line x1="193" y1="176" x2="207" y2="176" stroke-opacity="0.7"/>
+                        <circle cx="186" cy="82" r="3" fill="#22c55e" stroke="none"/>
+                        <circle cx="214" cy="82" r="3" fill="#22c55e" stroke="none"/>
+                        <path d="M192 68 L175 40 M208 68 L225 40" stroke-width="1.4"/>
+                    </g>
+                    <text x="200" y="242" text-anchor="middle" fill="#d4af37" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="4">CICADA // 2012</text>
+                </svg>`,
+                liber: `<svg viewBox="0 0 400 260" class="w-full h-full bg-[#1a1610]" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="400" height="260" fill="#18140f"/>
+                    <rect x="28" y="18" width="344" height="224" fill="#231d15" stroke="#d4af37" stroke-opacity="0.45" stroke-width="1.5"/>
+                    <rect x="38" y="28" width="324" height="204" fill="none" stroke="#8a6d2b" stroke-opacity="0.4" stroke-width="1"/>
+                    <text x="200" y="54" text-anchor="middle" fill="#d4af37" font-family="Georgia, serif" font-size="15" letter-spacing="3">LIBER PRIMUS</text>
+                    <g fill="#e5d5b0" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle" letter-spacing="4">
+                        <text x="200" y="92">ᚹ ᛖ ᛚ ᚳ ᚩ ᛗ ᛖ</text>
+                        <text x="200" y="120">ᚦ ᛖ ᛫ ᚹ ᚨ ᛉ ᛫ ᛁ ᛋ</text>
+                        <text x="200" y="148">ᛈ ᚨ ᚱ ᚨ ᛫ ᛚ ᚩ ᛋ</text>
+                        <text x="200" y="176">ᛩ ᚢ ᛖ ᛫ ᛒ ᚢ ᛋ ᚳ ᚨ ᚾ</text>
+                    </g>
+                    <circle cx="200" cy="206" r="10" fill="none" stroke="#22c55e" stroke-opacity="0.7" stroke-width="1.2"/>
+                    <circle cx="200" cy="206" r="3" fill="#22c55e"/>
+                </svg>`,
+                gematria: `<svg viewBox="0 0 400 260" class="w-full h-full bg-[#070907]" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="400" height="260" fill="#070907"/>
+                    <text x="200" y="28" text-anchor="middle" fill="#22c55e" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="3">GEMATRIA PRIMUS</text>
+                    <g font-family="JetBrains Mono, monospace" font-size="11" stroke="#1f2922" fill="#d1d5db">
+                        <rect x="20" y="44" width="85" height="44" fill="#0c100d"/><text x="62" y="64" text-anchor="middle" fill="#d4af37" font-size="16" stroke="none">ᚠ</text><text x="62" y="80" text-anchor="middle" stroke="none" font-size="10">F = 2</text>
+                        <rect x="112" y="44" width="85" height="44" fill="#0c100d"/><text x="154" y="64" text-anchor="middle" fill="#d4af37" font-size="16" stroke="none">ᚢ</text><text x="154" y="80" text-anchor="middle" stroke="none" font-size="10">U = 3</text>
+                        <rect x="204" y="44" width="85" height="44" fill="#0c100d"/><text x="246" y="64" text-anchor="middle" fill="#d4af37" font-size="16" stroke="none">ᚦ</text><text x="246" y="80" text-anchor="middle" stroke="none" font-size="10">TH = 5</text>
+                        <rect x="296" y="44" width="84" height="44" fill="#0c100d"/><text x="338" y="64" text-anchor="middle" fill="#d4af37" font-size="16" stroke="none">ᚩ</text><text x="338" y="80" text-anchor="middle" stroke="none" font-size="10">O = 7</text>
+                        <rect x="20" y="96" width="85" height="44" fill="#0c100d"/><text x="62" y="116" text-anchor="middle" fill="#d4af37" font-size="16" stroke="none">ᚱ</text><text x="62" y="132" text-anchor="middle" stroke="none" font-size="10">R = 11</text>
+                        <rect x="112" y="96" width="85" height="44" fill="#0c100d"/><text x="154" y="116" text-anchor="middle" fill="#d4af37" font-size="16" stroke="none">ᚳ</text><text x="154" y="132" text-anchor="middle" stroke="none" font-size="10">C = 13</text>
+                        <rect x="204" y="96" width="85" height="44" fill="#0c100d"/><text x="246" y="116" text-anchor="middle" fill="#d4af37" font-size="16" stroke="none">ᚷ</text><text x="246" y="132" text-anchor="middle" stroke="none" font-size="10">G = 17</text>
+                        <rect x="296" y="96" width="84" height="44" fill="#0c100d"/><text x="338" y="116" text-anchor="middle" fill="#d4af37" font-size="16" stroke="none">ᚹ</text><text x="338" y="132" text-anchor="middle" stroke="none" font-size="10">W = 19</text>
+                        <rect x="20" y="148" width="85" height="44" fill="#0c100d"/><text x="62" y="168" text-anchor="middle" fill="#d4af37" font-size="16" stroke="none">ᚻ</text><text x="62" y="184" text-anchor="middle" stroke="none" font-size="10">H = 23</text>
+                        <rect x="112" y="148" width="85" height="44" fill="#0c100d"/><text x="154" y="168" text-anchor="middle" fill="#d4af37" font-size="16" stroke="none">ᚾ</text><text x="154" y="184" text-anchor="middle" stroke="none" font-size="10">N = 29</text>
+                        <rect x="204" y="148" width="85" height="44" fill="#0c100d"/><text x="246" y="168" text-anchor="middle" fill="#d4af37" font-size="16" stroke="none">ᛁ</text><text x="246" y="184" text-anchor="middle" stroke="none" font-size="10">I = 31</text>
+                        <rect x="296" y="148" width="84" height="44" fill="#0c100d"/><text x="338" y="168" text-anchor="middle" fill="#d4af37" font-size="16" stroke="none">ᛄ</text><text x="338" y="184" text-anchor="middle" stroke="none" font-size="10">J = 37</text>
+                    </g>
+                    <text x="200" y="230" text-anchor="middle" fill="#22c55e" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2">CIFRADO DE NÚMEROS PRIMOS</text>
+                </svg>`,
+                poster: `<svg viewBox="0 0 400 260" class="w-full h-full bg-[#e5e5e5]" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="400" height="260" fill="#e5e5e5"/>
+                    <rect x="18" y="16" width="364" height="228" fill="#ffffff" stroke="#111111" stroke-width="4"/>
+                    <text x="200" y="52" text-anchor="middle" fill="#111111" font-family="Georgia, serif" font-weight="bold" font-size="22" letter-spacing="4">3301 // 2013</text>
+                    <g fill="#111111" transform="translate(135, 72)">
+                        <rect x="0" y="0" width="36" height="36"/><rect x="6" y="6" width="24" height="24" fill="#fff"/><rect x="12" y="12" width="12" height="12"/>
+                        <rect x="94" y="0" width="36" height="36"/><rect x="100" y="6" width="24" height="24" fill="#fff"/><rect x="106" y="12" width="12" height="12"/>
+                        <rect x="0" y="94" width="36" height="36"/><rect x="6" y="100" width="24" height="24" fill="#fff"/><rect x="12" y="106" width="12" height="12"/>
+                        <rect x="48" y="12" width="12" height="12"/><rect x="66" y="24" width="12" height="12"/><rect x="48" y="48" width="24" height="12"/>
+                        <rect x="82" y="52" width="12" height="24"/><rect x="52" y="76" width="24" height="12"/><rect x="96" y="64" width="24" height="12"/>
+                        <rect x="48" y="106" width="18" height="18"/><rect x="82" y="96" width="12" height="34"/><rect x="108" y="106" width="22" height="22"/>
+                    </g>
+                    <text x="200" y="226" text-anchor="middle" fill="#111111" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2">BUSCA LA SEÑAL OCULTA</text>
+                </svg>`
+            };
+
+            const evidenceItems = [
+                {
+                    id: 'ev1',
+                    code: 'EVIDENCIA_01',
+                    title: 'Emblema Cicada (2012)',
+                    url: 'https://upload.wikimedia.org/wikipedia/commons/e/e5/Cicada_3301_logo.svg',
+                    fallbackKey: 'cicada',
+                    desc: 'El icono geométrico de la cigarra asociado al primer acertijo criptográfico de 2012. Prueba a invertir los colores o usar el filtro UV en el visor.'
+                },
+                {
+                    id: 'ev2',
+                    code: 'EVIDENCIA_02',
+                    title: 'Página del Liber Primus',
+                    url: 'https://upload.wikimedia.org/wikipedia/commons/0/0a/Liber_Primus_page_56.jpg',
+                    fallbackKey: 'liber',
+                    desc: 'Fragmento rúnico inspirado en el manuscrito Liber Primus. Cada carácter corresponde a un número primo de la tabla Gematria Primus.'
+                },
+                {
+                    id: 'ev3',
+                    code: 'EVIDENCIA_03',
+                    title: 'Tabla Gematria Primus',
+                    url: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Gematria_Primus.png',
+                    fallbackKey: 'gematria',
+                    desc: 'Referencia criptográfica que vincula runas anglosajonas con letras latinas y números primos. Úsala junto al decodificador inferior.'
+                },
+                {
+                    id: 'ev4',
+                    code: 'EVIDENCIA_04',
+                    title: 'Póster Callejero (2013)',
+                    url: 'https://upload.wikimedia.org/wikipedia/commons/7/7d/Cicada_3301_poster.jpg',
+                    fallbackKey: 'poster',
+                    desc: 'Representación del póster físico de alto contraste con matriz QR aparecido en distintas ciudades durante la segunda fase.'
+                }
+            ];
+
+            const evidenceGrid = document.getElementById('evidenceGrid');
+            const verifiedCounter = document.getElementById('verifiedCounter');
+            const verifiedIds = new Set();
+
+            function updateVerifiedCounter() {
+                verifiedCounter.textContent = `VERIFICADOS: ${verifiedIds.size} / ${evidenceItems.length}`;
+            }
+
+            evidenceItems.forEach((item) => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'evidence-card text-left bg-obsidian/95 border border-zinc-800 hover:border-ambercrypt/70 rounded-xl overflow-hidden cursor-pointer flex flex-col';
+                card.dataset.evId = item.id;
+                card.innerHTML = `
+                    <div class="relative w-full h-44 bg-void overflow-hidden flex items-center justify-center border-b border-zinc-800/80">
+                        <img
+                            src="${item.url}"
+                            alt="${item.title}"
+                            class="w-full h-full object-contain p-2 transition-transform duration-300"
+                            loading="lazy"
+                        >
+                        <span class="verified-badge hidden absolute top-2 right-2 text-[9px] font-bold tracking-widest uppercase bg-phosphor text-void px-2 py-0.5 rounded">
+                            VERIFICADO
+                        </span>
+                    </div>
+                    <div class="p-3.5">
+                        <span class="text-[10px] tracking-[0.2em] text-phosphor/80 uppercase block mb-1">${item.code}</span>
+                        <h3 class="font-serif text-sm text-zinc-100 tracking-wide mb-1">${item.title}</h3>
+                        <p class="text-[11px] text-zinc-500 line-clamp-2">${item.desc}</p>
+                    </div>
+                `;
+
+                const img = card.querySelector('img');
+                img.addEventListener('error', () => {
+                    const parent = img.parentElement;
+                    const badge = parent.querySelector('.verified-badge');
+                    parent.innerHTML = fallbackSVGs[item.fallbackKey];
+                    if (badge) parent.appendChild(badge);
+                });
+
+                card.addEventListener('click', () => openEvidenceModal(item));
+                evidenceGrid.appendChild(card);
+            });
+
+            // Lightbox Modal
+            const modal = document.getElementById('evidenceModal');
+            const modalCode = document.getElementById('modalCode');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDesc = document.getElementById('modalDesc');
+            const modalImageContainer = document.getElementById('modalImageContainer');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const zoomInBtn = document.getElementById('zoomInBtn');
+            const zoomOutBtn = document.getElementById('zoomOutBtn');
+            const zoomLabel = document.getElementById('zoomLabel');
+            const invertBtn = document.getElementById('invertBtn');
+            const uvBtn = document.getElementById('uvBtn');
+            const verifyToggleBtn = document.getElementById('verifyToggleBtn');
+
+            let activeEv = null;
+            let zoomLevel = 1;
+            let isInverted = false;
+            let isUv = false;
+
+            function applyModalTransforms() {
+                modalImageContainer.style.transform = `scale(${zoomLevel})`;
+                zoomLabel.textContent = `${Math.round(zoomLevel * 100)}%`;
+                modalImageContainer.classList.toggle('filter-invert', isInverted);
+                modalImageContainer.classList.toggle('filter-uv', isUv);
+            }
+
+            function syncVerifyButton() {
+                if (!activeEv) return;
+                const done = verifiedIds.has(activeEv.id);
+                verifyToggleBtn.textContent = done ? 'VERIFICADO ✓' : 'MARCAR COMO VERIFICADO';
+                verifyToggleBtn.classList.toggle('bg-phosphor', done);
+                verifyToggleBtn.classList.toggle('text-void', done);
+                verifyToggleBtn.classList.toggle('text-phosphor', !done);
+            }
+
+            function openEvidenceModal(item) {
+                activeEv = item;
+                zoomLevel = 1;
+                isInverted = false;
+                isUv = false;
+                modalCode.textContent = item.code;
+                modalTitle.textContent = item.title;
+                modalDesc.textContent = item.desc;
+
+                modalImageContainer.innerHTML = `<img src="${item.url}" alt="${item.title}" class="max-h-[55vh] w-auto object-contain rounded">`;
+                const mImg = modalImageContainer.querySelector('img');
+                mImg.addEventListener('error', () => {
+                    modalImageContainer.innerHTML = `<div class="w-[340px] sm:w-[460px] max-w-full rounded overflow-hidden border border-zinc-800">${fallbackSVGs[item.fallbackKey]}</div>`;
+                });
+
+                applyModalTransforms();
+                syncVerifyButton();
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                logConsole(`[EVIDENCE] Abriendo ${item.code}: ${item.title}`, 'text-ambercrypt');
+            }
+
+            function closeEvidenceModal() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+
+            closeModalBtn.addEventListener('click', closeEvidenceModal);
+            modal.addEventListener('click', (e) => { if (e.target === modal) closeEvidenceModal(); });
+            zoomInBtn.addEventListener('click', () => { zoomLevel = Math.min(2.5, zoomLevel + 0.25); applyModalTransforms(); });
+            zoomOutBtn.addEventListener('click', () => { zoomLevel = Math.max(0.6, zoomLevel - 0.25); applyModalTransforms(); });
+            invertBtn.addEventListener('click', () => { isInverted = !isInverted; applyModalTransforms(); });
+            uvBtn.addEventListener('click', () => { isUv = !isUv; applyModalTransforms(); });
+
+            verifyToggleBtn.addEventListener('click', () => {
+                if (!activeEv) return;
+                if (verifiedIds.has(activeEv.id)) {
+                    verifiedIds.delete(activeEv.id);
+                    logConsole(`[EVIDENCE] ${activeEv.code} desmarcado.`, 'text-zinc-400');
+                } else {
+                    verifiedIds.add(activeEv.id);
+                    logConsole(`[EVIDENCE] ${activeEv.code} marcado como VERIFICADO.`, 'text-phosphor');
+                }
+                const cardBadge = evidenceGrid.querySelector(`[data-ev-id="${activeEv.id}"] .verified-badge`);
+                if (cardBadge) cardBadge.classList.toggle('hidden', !verifiedIds.has(activeEv.id));
+                updateVerifiedCounter();
+                syncVerifyButton();
+            });
+
+            /* =========================================================
+               7. DECODIFICADOR RÚNICO / GEMATRIA PRIMUS
+            ========================================================= */
+            const gematriaMap = [
+                { l: 'F', r: 'ᚠ', p: 2 }, { l: 'U', r: 'ᚢ', p: 3 }, { l: 'O', r: 'ᚩ', p: 7 },
+                { l: 'R', r: 'ᚱ', p: 11 }, { l: 'C', r: 'ᚳ', p: 13 }, { l: 'K', r: 'ᚳ', p: 13 },
+                { l: 'G', r: 'ᚷ', p: 17 }, { l: 'W', r: 'ᚹ', p: 19 }, { l: 'H', r: 'ᚻ', p: 23 },
+                { l: 'N', r: 'ᚾ', p: 29 }, { l: 'I', r: 'ᛁ', p: 31 }, { l: 'J', r: 'ᛄ', p: 37 },
+                { l: 'P', r: 'ᛈ', p: 43 }, { l: 'X', r: 'ᛉ', p: 47 }, { l: 'S', r: 'ᛋ', p: 53 },
+                { l: 'T', r: 'ᛏ', p: 59 }, { l: 'B', r: 'ᛒ', p: 61 }, { l: 'E', r: 'ᛖ', p: 67 },
+                { l: 'M', r: 'ᛗ', p: 71 }, { l: 'L', r: 'ᛚ', p: 73 }, { l: 'D', r: 'ᛞ', p: 83 },
+                { l: 'A', r: 'ᚪ', p: 89 }, { l: 'Y', r: 'ᚣ', p: 97 }, { l: 'Q', r: 'ᚳ', p: 13 },
+                { l: 'V', r: 'ᚢ', p: 3 }, { l: 'Z', r: 'ᛋ', p: 53 }
+            ];
+            const gematriaTextInput = document.getElementById('gematriaTextInput');
+            const gematriaRuneOutput = document.getElementById('gematriaRuneOutput');
+            const gematriaPrimeSum = document.getElementById('gematriaPrimeSum');
+            const runeKeyboard = document.getElementById('runeKeyboard');
+            const clearGematriaBtn = document.getElementById('clearGematriaBtn');
+
+            function updateGematria() {
+                const raw = gematriaTextInput.value.toUpperCase();
+                let runes = '';
+                let sum = 0;
+                for (const ch of raw) {
+                    const entry = gematriaMap.find((x) => x.l === ch);
+                    if (entry) {
+                        runes += entry.r;
+                        sum += entry.p;
+                    } else if (ch === ' ') {
+                        runes += ' ᛫ ';
+                    } else {
+                        runes += ch;
+                    }
+                }
+                gematriaRuneOutput.textContent = runes || '—';
+                gematriaPrimeSum.textContent = sum;
+            }
+
+            gematriaTextInput.addEventListener('input', updateGematria);
+            clearGematriaBtn.addEventListener('click', () => {
+                gematriaTextInput.value = '';
+                updateGematria();
+            });
+
+            // Botones de runas (sin duplicados visuales)
+            gematriaMap.filter((x) => !['K', 'Q', 'V', 'Z'].includes(x.l)).forEach((item) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'rune-btn bg-void border border-zinc-800 rounded-md py-1.5 px-1 text-center cursor-pointer flex flex-col items-center';
+                btn.innerHTML = `<span class="text-base text-ambercrypt leading-none">${item.r}</span><span class="text-[9px] text-zinc-400 mt-1">${item.l}:${item.p}</span>`;
+                btn.addEventListener('click', () => {
+                    gematriaTextInput.value += item.l;
+                    updateGematria();
+                });
+                runeKeyboard.appendChild(btn);
+            });
+
+            /* =========================================================
+               8. TRANSMISOR DE AUDIO (WEB AUDIO API: DRONE + MORSE)
+            ========================================================= */
+            const audioBtn = document.getElementById('audioBtn');
+            let audioCtx = null;
+            let droneOsc = null;
+            let droneGain = null;
+            let audioOn = false;
+
+            function ensureAudioCtx() {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+            }
+
+            audioBtn.addEventListener('click', () => {
+                ensureAudioCtx();
+                audioOn = !audioOn;
+                if (audioOn) {
+                    droneOsc = audioCtx.createOscillator();
+                    droneGain = audioCtx.createGain();
+                    droneOsc.type = 'sawtooth';
+                    droneOsc.frequency.value = 55;
+                    const filter = audioCtx.createBiquadFilter();
+                    filter.type = 'lowpass';
+                    filter.frequency.value = 140;
+                    droneGain.gain.value = 0.035;
+                    droneOsc.connect(filter);
+                    filter.connect(droneGain);
+                    droneGain.connect(audioCtx.destination);
+                    droneOsc.start();
+                    audioBtn.textContent = '[ AUDIO: ON ]';
+                    audioBtn.classList.add('border-ambercrypt', 'text-ambercrypt');
+                    logConsole('[AUDIO] Transmisor atmosférico activado (55 Hz).', 'text-ambercrypt');
+                } else {
+                    if (droneOsc) { droneOsc.stop(); droneOsc.disconnect(); droneOsc = null; }
+                    audioBtn.textContent = '[ AUDIO: OFF ]';
+                    audioBtn.classList.remove('border-ambercrypt', 'text-ambercrypt');
+                    logConsole('[AUDIO] Transmisor silenciado.', 'text-zinc-400');
+                }
+            });
+
+            function playMorseCicada() {
+                ensureAudioCtx();
+                const morse = '-.-. .. -.-. .- -.. .- / ...-- ----- ----- .----';
+                const unit = 0.08;
+                let t = audioCtx.currentTime + 0.05;
+                for (const sym of morse) {
+                    if (sym === '.' || sym === '-') {
+                        const osc = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.value = 680;
+                        g.gain.setValueAtTime(0.06, t);
+                        const dur = sym === '.' ? unit : unit * 3;
+                        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+                        osc.connect(g);
+                        g.connect(audioCtx.destination);
+                        osc.start(t);
+                        osc.stop(t + dur + 0.02);
+                        t += dur + unit;
+                    } else if (sym === ' ') {
+                        t += unit * 2;
+                    } else if (sym === '/') {
+                        t += unit * 4;
+                    }
+                }
+                logConsole('[MORSE] Transmitiendo: CICADA 3001', 'text-ambercrypt');
+            }
         })();
     </script>
-
 </body>
 </html>
